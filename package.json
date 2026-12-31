@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Debs1025/ratewise.git"
+    "url": "git+https://github.com/Debs1025/ratewise.git"
   },
   "homepage": "https://github.com/Debs1025/ratewise#readme",
   "bugs": {
