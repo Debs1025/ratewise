@@ -1,0 +1,92 @@
+{
+  "name": "ratewise",
+  "version": "0.1.0",
+  "description": "Zero-dependency, Web-Standards TypeScript library to parse, explain, pace, and enforce API rate limits anywhere.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "keywords": [
+    "rate-limit",
+    "ratelimit",
+    "retry-after",
+    "fetch",
+    "sliding-window",
+    "token-bucket",
+    "ietf",
+    "openai",
+    "anthropic",
+    "github",
+    "stripe",
+    "discord",
+    "web-standards",
+    "edge"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./parse": {
+      "import": {
+        "types": "./dist/parse.d.ts",
+        "default": "./dist/parse.js"
+      },
+      "require": {
+        "types": "./dist/parse.d.cts",
+        "default": "./dist/parse.cjs"
+      }
+    },
+    "./fetch": {
+      "import": {
+        "types": "./dist/fetch.d.ts",
+        "default": "./dist/fetch.js"
+      },
+      "require": {
+        "types": "./dist/fetch.d.cts",
+        "default": "./dist/fetch.cjs"
+      }
+    },
+    "./limiter": {
+      "import": {
+        "types": "./dist/limiter.d.ts",
+        "default": "./dist/limiter.js"
+      },
+      "require": {
+        "types": "./dist/limiter.d.cts",
+        "default": "./dist/limiter.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:pkg": "publint",
+    "lint:types": "attw --pack . --profile node16",
+    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm lint:pkg && pnpm lint:types",
+    "prepublishOnly": "pnpm verify"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "publint": "^0.3.9",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

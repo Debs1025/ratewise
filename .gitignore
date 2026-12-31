@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tgz
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+.DS_Store
+Thumbs.db
